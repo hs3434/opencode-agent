@@ -1,0 +1,22 @@
+# frpc.toml - frp Client Configuration
+# 部署在内网开发机
+
+serverAddr = "mala2.hs3434.top"
+serverPort = 7000
+
+auth.method = "token"
+auth.token = "your-secret-token-here"
+
+transport.tls.enable = true
+transport.heartbeatInterval = 10
+transport.heartbeatTimeout = 30
+
+log.level = "info"
+log.maxDays = 3
+
+[[proxies]]
+name = "fastapi-ws"
+type = "tcp"
+localIP = "127.0.0.1"
+localPort = 8000
+remotePort = 6000
